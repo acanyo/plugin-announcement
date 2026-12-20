@@ -226,38 +226,39 @@ onMounted(() => { loadAnnouncementTypes(); loadAnnouncement(); });
 </script>
 
 <template>
-  <VPageHeader :title="isEditMode ? '编辑公告' : '新建公告'">
-    <template #icon>
-      <IconAnnouncementMegaphone class="mr-2 self-center" />
-    </template>
-    <template #actions>
-      <VSpace>
-        <VButton @click="goBack">返回</VButton>
-        <VButton :loading="isSubmitting" type="secondary" @click="handleSubmit">
-          {{ isEditMode ? '更新' : '发布' }}
-        </VButton>
-      </VSpace>
-    </template>
-  </VPageHeader>
+  <div data-announcement-ui>
+    <VPageHeader :title="isEditMode ? '编辑公告' : '新建公告'">
+      <template #icon>
+        <IconAnnouncementMegaphone class="mr-2 self-center" />
+      </template>
+      <template #actions>
+        <VSpace>
+          <VButton @click="goBack">返回</VButton>
+          <VButton :loading="isSubmitting" color="neutral" variant="solid" @click="handleSubmit">
+            {{ isEditMode ? '更新' : '发布' }}
+          </VButton>
+        </VSpace>
+      </template>
+    </VPageHeader>
 
-  <VLoading v-if="isLoading" />
-  <div v-else class="p-4 flex gap-4">
-    <VCard class="flex-1 min-w-0" :body-class="['!p-0']">
-      <HaloEditor v-model:raw="html" v-model:content="html" v-model:title="title" :upload-image="handleUploadImage" />
-    </VCard>
+    <VLoading v-if="isLoading" />
+    <div v-else class="p-4 flex gap-4">
+      <VCard class="flex-1 min-w-0" :body-class="['!p-0']">
+        <HaloEditor v-model:content="html" v-model:title="title" :upload-image="handleUploadImage" />
+      </VCard>
 
-    <div class="w-72 flex-shrink-0">
-      <VCard :body-class="['!p-0']">
-        <VTabbar
-          v-model:active-id="activeTab"
-          :items="[
-            { id: 'basic', label: '基本' },
-            { id: 'popup', label: '弹窗' },
-            { id: 'button', label: '按钮' }
-          ]"
-          type="outline"
-          class="w-full"
-        />
+      <div class="w-72 flex-shrink-0">
+        <VCard :body-class="['!p-0']">
+          <VTabbar
+            v-model:active-id="activeTab"
+            :items="[
+              { id: 'basic', label: '基本' },
+              { id: 'popup', label: '弹窗' },
+              { id: 'button', label: '按钮' }
+            ]"
+            variant="outline"
+            class="w-full"
+          />
         
         <div class="p-4">
           <!-- 基本设置 -->
@@ -272,7 +273,7 @@ onMounted(() => { loadAnnouncementTypes(); loadAnnouncement(); });
 
           <!-- 显示设置 -->
           <div v-if="activeTab === 'popup'">
-            <div v-if="!enablePopup" class="text-sm text-gray-500 text-center py-8">
+            <div v-if="!enablePopup" class="text-sm text-foreground-muted text-center py-8">
               请先启用弹窗
             </div>
             <FormKit v-else type="form" :actions="false">
@@ -291,7 +292,7 @@ onMounted(() => { loadAnnouncementTypes(); loadAnnouncement(); });
 
           <!-- 按钮设置 -->
           <div v-if="activeTab === 'button'">
-            <div v-if="!enablePopup" class="text-sm text-gray-500 text-center py-8">
+            <div v-if="!enablePopup" class="text-sm text-foreground-muted text-center py-8">
               请先启用弹窗
             </div>
             <FormKit v-else type="form" :actions="false">
@@ -303,15 +304,15 @@ onMounted(() => { loadAnnouncementTypes(); loadAnnouncement(); });
                   :options="buttonLayoutOptions"
                   help="上下布局：主按钮在上、副按钮在下；左右布局：两个按钮左右并排。"
                 />
-                <div class="text-sm font-medium text-gray-900">主按钮</div>
+                <div class="text-sm font-medium text-foreground">主按钮</div>
                 <FormKit v-model="primaryButtonText" type="text" label="按钮文字" placeholder="确认" />
                 <FormKit v-model="primaryButtonColor" type="color" label="按钮颜色" />
                 <FormKit v-model="primaryButtonAction" type="select" label="按钮事件" :options="buttonActionOptions" />
                 <FormKit v-if="primaryButtonAction === 'jump' || primaryButtonAction === 'confirmJump'" v-model="primaryButtonUrl" type="text" label="跳转链接" placeholder="https://" />
                 <FormKit v-if="primaryButtonAction === 'callback'" v-model="primaryButtonCallback" type="code" label="JS代码" language="javascript" height="120px" help="点击按钮时执行的JS代码" />
                 
-                <div class="border-t border-gray-100 pt-4 mt-4">
-                  <div class="text-sm font-medium text-gray-900 mb-4">副按钮</div>
+                <div class="border-t border-border pt-4 mt-4">
+                  <div class="text-sm font-medium text-foreground mb-4">副按钮</div>
                 </div>
                 <FormKit v-model="secondaryButtonText" type="text" label="按钮文字" placeholder="关闭（留空不显示）" />
                 <FormKit v-model="secondaryButtonColor" type="color" label="按钮颜色" />
@@ -324,5 +325,6 @@ onMounted(() => { loadAnnouncementTypes(); loadAnnouncement(); });
         </div>
       </VCard>
     </div>
+  </div>
   </div>
 </template>

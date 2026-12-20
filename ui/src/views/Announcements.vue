@@ -168,18 +168,19 @@ const goCreate = () => {
 };
 </script>
 <template>
-  <VPageHeader title="公告管理">
-    <template #icon>
-      <IconAnnouncementMegaphone class="mr-2 self-center" />
-    </template>
-    <template #actions>
-      <VButton v-permission="['plugin:announcement:create']" type="secondary" @click="goCreate">新建公告</VButton>
-    </template>
-  </VPageHeader>
-  <div class="m-0 md:m-4">
-    <VCard :body-class="['!p-0']">
-      <template #header>
-        <div class="block w-full bg-gray-50 px-4 py-3">
+  <div data-announcement-ui>
+    <VPageHeader title="公告管理">
+      <template #icon>
+        <IconAnnouncementMegaphone class="mr-2 self-center" />
+      </template>
+      <template #actions>
+        <VButton v-permission="['plugin:announcement:create']" color="neutral" variant="solid" @click="goCreate">新建公告</VButton>
+      </template>
+    </VPageHeader>
+    <div class="m-0 md:m-4">
+      <VCard :body-class="['!p-0']">
+        <template #header>
+          <div class="block w-full bg-surface-subtle px-4 py-3">
           <div
             class="relative flex flex-col flex-wrap items-start gap-4 sm:flex-row sm:items-center"
           >
@@ -198,7 +199,7 @@ const goCreate = () => {
                 v-if="!selectedAnnouncementNames.length"
                 v-model="keyword" />
               <VSpace v-else>
-                <VButton type="danger" @click="handleDeleteInBatch">
+                <VButton color="danger" variant="solid" @click="handleDeleteInBatch">
                   删除
                 </VButton>
               </VSpace>
@@ -289,13 +290,13 @@ const goCreate = () => {
               />
               <div class="flex flex-row gap-2">
                 <div
-                  class="group cursor-pointer rounded p-1 hover:bg-gray-200"
+                  class="group cursor-pointer rounded-base p-1 hover:bg-surface-hover"
                   @click="refetch()"
                 >
                   <IconRefreshLine
                     v-tooltip="'刷新'"
-                    :class="{ 'animate-spin text-gray-900': isFetching }"
-                    class="h-4 w-4 text-gray-600 group-hover:text-gray-900"
+                    :class="{ 'announcement-animate-spin text-foreground': isFetching }"
+                    class="h-4 w-4 text-foreground-muted group-hover:text-foreground"
                   />
                 </div>
               </div>
@@ -308,7 +309,7 @@ const goCreate = () => {
         <VEmpty message="当前没有公告，你可以尝试刷新" title="没有公告">
           <template #actions>
             <VSpace>
-              <VButton @click="refetch">
+              <VButton @click="refetch()">
                 刷新
               </VButton>
             </VSpace>
@@ -346,7 +347,7 @@ const goCreate = () => {
           :size-options="[20, 30, 50, 100]"
         />
       </template>
-    </VCard>
+      </VCard>
+    </div>
   </div>
-
 </template>

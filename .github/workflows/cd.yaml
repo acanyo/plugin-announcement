@@ -15,6 +15,6 @@ jobs:
     with:
       app-id: app-2zcenro1
       node-version: 22
-      pnpm-version: 9
+      pnpm-version: 10
       java-version: 21
       ui-path: ui

@@ -244,7 +244,8 @@ function handleFocusEditor(event:any) {
   
   <div
     v-else
-    class=":uno: h-full overflow-auto rounded-lg border">
+    data-announcement-ui
+    class=":uno: h-full overflow-auto rounded-lg border border-border">
     <AttachmentSelectorModal
       v-bind="attachmentOptions"
       v-model:visible="attachmentSelectorModal"
@@ -252,7 +253,7 @@ function handleFocusEditor(event:any) {
       @select="onAttachmentSelect"
       @close="handleCloseAttachmentSelectorModal"
     />
-    <div class=":uno: size-full" :class="{':uno: fixed inset-0 z-10' : fullScreenEditor}">
+    <div class=":uno: size-full" :class="{':uno: fixed inset-0 z-10 bg-surface' : fullScreenEditor}">
       <RichTextEditor v-if="editor" :editor="editor" locale="zh-CN">
         <template #content>
           <input
@@ -260,7 +261,7 @@ function handleFocusEditor(event:any) {
             :value="title"
             type="text"
             :placeholder="'请输入标题'"
-            class="w-full border-x-0 !border-b border-t-0 !border-solid !border-gray-100 p-0 !py-2 text-4xl font-semibold leading-none placeholder:text-gray-300"
+            class="w-full border-x-0 !border-b border-t-0 !border-solid !border-border bg-transparent p-0 !py-2 text-4xl font-semibold leading-none text-foreground placeholder:text-foreground-subtle"
             @input="onTitleInput"
             @keydown.enter="handleFocusEditor"
           />
@@ -269,10 +270,10 @@ function handleFocusEditor(event:any) {
           <OverlayScrollbarsComponent
             element="div"
             :options="{ scrollbars: { autoHide: 'scroll' } }"
-            class=":uno: h-full border-l bg-white"
+            class=":uno: h-full border-l border-border bg-surface"
             defer
           >
-            <VTabs v-model:active-id="extraActiveId" type="outline">
+            <VTabs v-model:active-id="extraActiveId" variant="outline">
               <VTabItem
                 id="toc"
                 label="大纲"
@@ -283,9 +284,9 @@ function handleFocusEditor(event:any) {
                       v-for="(node, index) in headingNodes"
                       :key="index"
                       :class="[
-                      { ':uno: bg-gray-100': node.id === selectedHeadingNode?.id },
+                      { ':uno: bg-surface-selected': node.id === selectedHeadingNode?.id },
                     ]"
-                      class=":uno: bg-gray-100 group cursor-pointer truncate rounded-base px-1.5 py-1 text-sm text-gray-600 hover:bg-gray-100 hover:text-gray-900"
+                      class=":uno: group cursor-pointer truncate rounded-base px-1.5 py-1 text-sm text-foreground-secondary hover:bg-surface-hover hover:text-foreground"
                       @click="handleSelectHeadingNode(node)"
                     >
                       <div
@@ -296,10 +297,10 @@ function handleFocusEditor(event:any) {
                       >
                         <component
                           :is="headingIcons[node.level]"
-                          class=":uno: h-4 w-4 rounded-sm bg-gray-100 p-0.5 group-hover:bg-white"
+                          class=":uno: h-4 w-4 rounded-sm bg-surface-muted p-0.5 group-hover:bg-surface"
                           :class="[
                           {
-                            ':uno: !bg-white': node.id === selectedHeadingNode?.id,
+                            ':uno: !bg-surface': node.id === selectedHeadingNode?.id,
                           },
                         ]"
                         />
@@ -308,7 +309,7 @@ function handleFocusEditor(event:any) {
                     </li>
                   </ul>
                   <div v-else class=":uno: flex flex-col items-center py-10">
-                  <span class=":uno: text-sm text-gray-600">
+                  <span class=":uno: text-sm text-foreground-muted">
                     暂无大纲
                   </span>
                   </div>

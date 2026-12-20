@@ -69,7 +69,7 @@ const getPermissionText = (permission: string) => {
   }
 };
 
-const getPermissionState = (permission: string) => {
+const getPermissionColor = (permission: string) => {
   switch (permission) {
     case 'loggedInUsers':
       return 'success';
@@ -78,9 +78,9 @@ const getPermissionState = (permission: string) => {
     case 'everyone':
       return 'success';
     case 'notShown':
-      return 'default';
+      return 'neutral';
     default:
-      return 'default';
+      return 'neutral';
   }
 };
 
@@ -147,15 +147,15 @@ const handleTogglePinning = async () => {
             class="group inline-flex items-center gap-1 cursor-pointer"
             @click="handleEdit"
           >
-            <span class="font-medium text-gray-900">{{ announcement.announcementSpec.title }}</span>
-            <MdiOpenInNew class="h-3.5 w-3.5 text-gray-400 opacity-0 group-hover:opacity-100 transition-opacity" />
+            <span class="font-medium text-foreground">{{ announcement.announcementSpec.title }}</span>
+            <MdiOpenInNew class="h-3.5 w-3.5 text-foreground-subtle opacity-0 group-hover:opacity-100 transition-opacity" />
           </span>
         </template>
         <template #description>
-          <div class="text-xs text-gray-500">
+          <div class="text-xs text-foreground-muted">
             <span>弹出设置：{{ getPositionText(announcement.announcementSpec.position) }}</span>
           </div>
-          <div class="text-xs text-gray-500 mt-0.5">
+          <div class="text-xs text-foreground-muted mt-0.5">
             <span>{{ getBehaviorSummary(announcement) }}</span>
           </div>
         </template>
@@ -165,7 +165,7 @@ const handleTogglePinning = async () => {
       <VEntityField>
         <template #description>
           <VStatusDot
-            :state="getPermissionState(announcement.announcementSpec.permissions)"
+            :color="getPermissionColor(announcement.announcementSpec.permissions)"
             :text="getPermissionText(announcement.announcementSpec.permissions)"
           />
         </template>
@@ -174,14 +174,14 @@ const handleTogglePinning = async () => {
         <template #description>
           <VStatusDot
             v-tooltip="'删除中'"
-            state="warning"
+            color="warning"
             text="删除中"
           />
         </template>
       </VEntityField>
       <VEntityField>
         <template #description>
-          <span class="truncate text-xs tabular-nums text-gray-500">
+          <span class="truncate text-xs tabular-nums text-foreground-muted">
             {{ formatDatetime(announcement.metadata.creationTimestamp) }}
           </span>
         </template>

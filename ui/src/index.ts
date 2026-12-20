@@ -3,6 +3,7 @@ import { markRaw } from "vue";
 import Announcements from "@/views/Announcements.vue";
 import IconAnnouncementMegaphone from '~icons/streamline-plump/announcement-megaphone?width=1.2em&height=1.2em';
 import AnnouncementListExtension from "@/editor/announcement-list-extension";
+import "./styles/tokens.css";
 import "uno.css";
 
 export default definePlugin({
